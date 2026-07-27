@@ -1255,6 +1255,12 @@
       startPeacefulMusic();
       loadQuestion();
     }
-  </script>
+  // Unlock AudioContext on the first tap/click anywhere on the screen
+    document.addEventListener('click', function unlockAudio() {
+      initAudio();
+      document.removeEventListener('click', unlockAudio);
+    }, { once: true });
+ 
+ </script>
 </body>
 </html>
